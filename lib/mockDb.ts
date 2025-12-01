@@ -65,7 +65,7 @@ function generateUser(id: number): UserData {
 // Generate and cache users
 let cachedUsers: UserData[] | null = null;
 
-export function generateUsers(count: number = 10000): UserData[] {
+export function generateUsers(count: number = 1000): UserData[] {
   if (cachedUsers && cachedUsers.length === count) {
     return cachedUsers;
   }
@@ -85,7 +85,7 @@ export function generateUsers(count: number = 10000): UserData[] {
 
 export function getUsersDatabase(): UserData[] {
   if (!cachedUsers) {
-    cachedUsers = generateUsers(10000);
+    cachedUsers = generateUsers(1000);
   }
   return cachedUsers;
 }
